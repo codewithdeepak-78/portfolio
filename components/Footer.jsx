@@ -1,5 +1,19 @@
 import Link from "next/link";
 
+function ArrowUpRightIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M7 17 17 7M9 7h8v8"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function GitHubIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -50,10 +64,10 @@ function WhatsAppIcon() {
 
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skills" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
 ];
 
 const socials = [
@@ -66,92 +80,116 @@ const socials = [
 ];
 
 const footerMetrics = [
-  { value: "02+", label: "Years working with modern web technologies" },
-  { value: "15+", label: "Full stack and frontend projects built" },
-  { value: "100%", label: "Clean code and performance-focused approach" },
+  {
+    value: "02+",
+    title: "Years",
+    detail: "Crafting modern interfaces and full-stack products.",
+  },
+  {
+    value: "15+",
+    title: "Projects",
+    detail: "Shipped across frontend builds, dashboards, and web apps.",
+  },
+  {
+    value: "100%",
+    title: "Clean Code",
+    detail: "Readable structure, performance focus, and polished UX.",
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer className="theme-section relative overflow-hidden px-4 py-8 font-sans selection:bg-cyan-500 selection:text-white sm:px-6 sm:py-12 md:px-8">
-      
-      {/* Background Grid & Bottom Glow */}
-      <div className="theme-grid-overlay absolute inset-0 z-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_100%,#000_70%,transparent_100%)]" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-600/20 blur-[120px] rounded-full pointer-events-none" />
+    <footer className="theme-section relative overflow-hidden px-4 pb-6 pt-8 font-sans selection:bg-cyan-500 selection:text-white sm:px-6 sm:pb-8 sm:pt-12 lg:px-8">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="theme-grid-overlay absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:44px_44px]" />
+        <div className="absolute inset-x-[18%] top-20 h-72 rounded-full bg-cyan-400/10 blur-[130px]" />
+        <div className="absolute -bottom-16 left-1/2 h-80 w-[68rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(25,210,191,0.16)_0%,rgba(19,93,120,0.08)_42%,transparent_72%)] blur-[90px]" />
+        <div className="theme-footer-atmosphere absolute inset-0" />
+      </div>
 
-      {/* Floating Footer Card */}
-      <div className="theme-card group relative z-10 mx-auto max-w-7xl overflow-hidden rounded-[1.45rem] border p-4.5 shadow-[0_0_80px_rgba(34,211,238,0.05)] backdrop-blur-2xl sm:rounded-[2rem] sm:p-8 md:p-12 lg:rounded-[2.5rem] lg:p-16">
-        
-        {/* Subtle Hover Glow inside card */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2 bg-cyan-400/10 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+      <div className="theme-footer-shell relative mx-auto max-w-[1680px] overflow-hidden rounded-[2rem] border shadow-[0_24px_120px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:rounded-[2.5rem]">
+        <div className="pointer-events-none absolute inset-x-[24%] top-8 h-56 rounded-full bg-cyan-300/8 blur-[110px]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_42%_38%,rgba(25,175,165,0.11),transparent_32%),radial-gradient(circle_at_65%_70%,rgba(9,88,108,0.18),transparent_34%)]" />
 
-        <div className="relative z-10 flex flex-col gap-8 sm:gap-12 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          
-          {/* Left Side: Call to Action & Status */}
-          <div className="max-w-2xl">
-            {/* Status Ping */}
-            <div className="mb-5 flex items-center gap-3 sm:mb-8">
+        <div className="relative grid gap-12 px-6 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.75fr)] lg:gap-16 lg:px-16 lg:py-[4.5rem] xl:px-20 xl:py-20">
+          <div>
+            <div className="theme-footer-button inline-flex items-center gap-3 rounded-full border px-4 py-2 backdrop-blur-xl">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/80" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.8)]" />
               </span>
-              <span className="theme-text-muted text-xs font-medium uppercase tracking-[0.22em] sm:text-sm sm:tracking-wider">Available for new opportunities</span>
+              <span className="theme-text-muted text-[0.64rem] font-semibold uppercase tracking-[0.32em] sm:text-[0.7rem]">
+                Available for new opportunities
+              </span>
             </div>
-            
-            <h2 className="theme-text-heading mb-4 text-[2rem] font-extrabold tracking-tighter sm:text-4xl md:text-5xl lg:mb-6 lg:text-6xl">
-              Let&apos;s build something <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-400">
-                extraordinary.
+
+            <h2 className="theme-text-heading mt-8 max-w-4xl text-[2.35rem] font-black leading-[0.94] tracking-[-0.06em] sm:text-5xl lg:text-[4.6rem] xl:text-[5.2rem]">
+              Let&apos;s build something{" "}
+              <span className="bg-[linear-gradient(90deg,#72e6ff_0%,#3dbbff_35%,#5d8dff_68%,#8b7dff_100%)] bg-clip-text text-transparent">
+                extraordinary
               </span>
             </h2>
-            
-            <Link 
-              href="mailto:hello@deepakkumar.com" 
-              className="theme-text-soft group/mail inline-flex flex-wrap items-center gap-2 break-all text-base font-medium transition-colors hover:text-cyan-400 sm:text-xl md:text-2xl"
+
+            <Link
+              href="mailto:deepakk15555@gmail.com"
+              className="theme-text-soft mt-7 inline-flex items-center gap-3 text-base font-medium tracking-[-0.03em] transition-all duration-300 hover:text-cyan-300 sm:text-xl"
             >
-              deepakk15555@gmail.com
-              <svg className="w-6 h-6 -translate-y-0.5 group-hover/mail:translate-x-1 group-hover/mail:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <span className="break-all">deepakk15555@gmail.com</span>
+              <span className="theme-footer-button theme-footer-accent-text flex h-11 w-11 items-center justify-center rounded-full border transition-transform duration-300 hover:translate-x-1 hover:-translate-y-1">
+                <span className="h-5 w-5">
+                  <ArrowUpRightIcon />
+                </span>
+              </span>
             </Link>
 
-            <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3">
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
               {footerMetrics.map((item) => (
-                <div
-                  key={item.label}
-                  className="theme-pill rounded-[1.35rem] border px-4 py-4"
+                <article
+                  key={item.title}
+                  className="theme-footer-panel group relative overflow-hidden rounded-[1.7rem] border px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_40px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <p className="theme-text-heading text-2xl font-bold tracking-tight">
+                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent opacity-70" />
+                  <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-300/8 blur-3xl transition-opacity duration-300 group-hover:opacity-100" />
+                  <p className="theme-text-heading text-[2rem] font-black tracking-[-0.06em] sm:text-[2.2rem]">
                     {item.value}
+                    <span className="theme-footer-accent-text ml-2 text-[0.95rem] font-semibold tracking-[-0.03em]">
+                      {item.title}
+                    </span>
                   </p>
-                  <p className="theme-text-muted mt-2 text-sm leading-6">
-                    {item.label}
+                  <p className="theme-text-muted mt-4 max-w-[18rem] text-[0.84rem] leading-6">
+                    {item.detail}
                   </p>
-                </div>
+                </article>
               ))}
             </div>
           </div>
 
-          {/* Right Side: Links & Socials Grid */}
-            <div className="grid gap-6 sm:grid-cols-2 sm:gap-12">
-            {/* Navigation Column */}
-            <div className="flex flex-col gap-3">
-              <p className="theme-text-muted mb-2 text-xs font-mono uppercase tracking-[0.2em]">Navigation</p>
-              {footerLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="theme-text-muted text-sm font-medium transition-colors duration-200 hover:text-cyan-300"
-                >
-                  {link.label}
-                </Link>
-              ))}
+          <div className="grid content-start gap-10 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:pt-[7.5rem]">
+            <div>
+              <p className="theme-text-muted text-[0.68rem] font-semibold uppercase tracking-[0.4em]">
+                Navigation
+              </p>
+              <nav className="mt-6 flex flex-col items-start gap-4">
+                {footerLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="group/theme-link theme-text-soft text-lg font-medium tracking-[-0.03em] transition-colors duration-300 hover:text-cyan-300"
+                  >
+                    <span className="relative inline-flex items-center gap-3">
+                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-300/0 transition-colors duration-300 group-hover/theme-link:bg-cyan-300" />
+                      {link.label}
+                    </span>
+                  </Link>
+                ))}
+              </nav>
             </div>
-            
-            {/* Socials Column */}
-            <div className="flex flex-col gap-3">
-              <p className="theme-text-muted mb-2 text-xs font-mono uppercase tracking-[0.2em]">Connect</p>
-              <div className="flex flex-wrap gap-3">
+
+            <div>
+              <p className="theme-text-muted text-[0.68rem] font-semibold uppercase tracking-[0.4em]">
+                Connect
+              </p>
+              <div className="mt-6 grid max-w-xs grid-cols-3 gap-5">
                 {socials.map((link) => {
                   const Icon = link.icon;
 
@@ -162,9 +200,10 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={link.label}
-                      className="theme-card theme-text-muted inline-flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-200 hover:-translate-y-1 hover:border-cyan-300/40 hover:text-cyan-300"
+                      className="theme-footer-panel theme-footer-accent-text group relative inline-flex h-16 w-16 items-center justify-center overflow-hidden rounded-[1.2rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_30px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:text-cyan-200"
                     >
-                      <span className="h-5 w-5">
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(103,232,249,0.16),transparent_62%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      <span className="relative h-5 w-5">
                         <Icon />
                       </span>
                       <span className="sr-only">{link.label}</span>
@@ -176,28 +215,29 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Horizontal Divider */}
-        <div className="mb-5 mt-8 h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent sm:mb-8 sm:mt-16" />
-        
-        {/* Bottom Bar: Logo & Copyright */}
-        <div className="relative z-10 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:gap-6 sm:text-left">
-          
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-1.5 group">
-            <span className="theme-text-heading text-xl font-black italic tracking-tighter">DEEPAK</span>
-            <span className="text-xl font-black text-cyan-400 transition-transform group-hover:scale-125 group-hover:rotate-12">.</span>
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-cyan-400 opacity-80 group-hover:opacity-100">Dev</span>
+        <div className="theme-footer-divider relative mx-6 h-px sm:mx-8 lg:mx-16 xl:mx-20" />
+
+        <div className="relative flex flex-col gap-4 px-6 py-6 text-center sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-16 xl:px-20">
+          <Link href="/" className="inline-flex items-center justify-center gap-2 lg:justify-start">
+            <span className="theme-text-heading text-[1.55rem] font-black italic tracking-[-0.08em]">
+              DEEPAK
+            </span>
+            <span className="text-[1.55rem] font-black leading-none text-cyan-300">
+              .
+            </span>
+            <span className="text-[0.64rem] font-semibold uppercase tracking-[0.38em] text-cyan-300/90">
+              Dev
+            </span>
           </Link>
 
-          <p className="theme-text-muted text-center text-sm font-medium">
+          <p className="theme-text-muted text-[0.84rem] font-medium sm:text-sm">
             © {new Date().getFullYear()} Deepak Kumar. All rights reserved.
           </p>
-          
-          <p className="theme-text-muted flex items-center gap-1.5 text-sm font-medium">
+
+          <p className="theme-text-muted text-[0.84rem] font-medium sm:text-sm">
             Made in Delhi 🇮🇳
           </p>
         </div>
-
       </div>
     </footer>
   );

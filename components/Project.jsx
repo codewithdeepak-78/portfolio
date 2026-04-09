@@ -150,9 +150,9 @@ export default function Project() {
               Scroll and explore every project.
             </h2>
             <p className="theme-text-muted mt-4 text-sm leading-7 sm:text-base">
-              Maine is section ko scrolling showcase banaya hai. Swipe ya scroll
-              karke aap ek-ek project card dekh sakte ho with metrics and visual
-              previews.
+              Where ideas come to life. From pixel-perfect frontends to robust
+              backend systems, swipe through my latest creations. Every card
+              holds a story of problem-solving and innovation.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">

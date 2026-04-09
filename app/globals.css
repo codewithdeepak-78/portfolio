@@ -11,6 +11,15 @@
   --muted-text: #a1a1aa;
   --soft-text: #d4d4d8;
   --heading-text: #ffffff;
+  --footer-shell: rgba(10, 15, 19, 0.92);
+  --footer-shell-border: rgba(255, 255, 255, 0.08);
+  --footer-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  --footer-panel-border: rgba(255, 255, 255, 0.1);
+  --footer-button: rgba(255, 255, 255, 0.04);
+  --footer-accent-text: rgba(255, 255, 255, 0.88);
+  --footer-divider: rgba(255, 255, 255, 0.1);
+  --footer-atmosphere: radial-gradient(circle at 50% 35%, rgba(15, 90, 93, 0.24), transparent 34%),
+    linear-gradient(180deg, rgba(7, 10, 14, 0.82) 0%, rgba(7, 10, 14, 0.96) 100%);
 }
 
 @theme inline {
@@ -31,6 +40,15 @@ html[data-theme="light"] {
   --muted-text: #475569;
   --soft-text: #1e293b;
   --heading-text: #0f172a;
+  --footer-shell: rgba(255, 255, 255, 0.8);
+  --footer-shell-border: rgba(15, 23, 42, 0.1);
+  --footer-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.84));
+  --footer-panel-border: rgba(15, 23, 42, 0.08);
+  --footer-button: rgba(255, 255, 255, 0.72);
+  --footer-accent-text: rgba(15, 23, 42, 0.82);
+  --footer-divider: rgba(15, 23, 42, 0.12);
+  --footer-atmosphere: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(244, 247, 251, 0.72) 0%, rgba(244, 247, 251, 0.94) 100%);
 }
 
 body {
@@ -80,6 +98,38 @@ html[data-theme="light"] header {
 
 .theme-text-heading {
   color: var(--heading-text) !important;
+}
+
+.theme-footer-shell {
+  background: var(--footer-shell) !important;
+  border-color: var(--footer-shell-border) !important;
+}
+
+.theme-footer-panel {
+  background: var(--footer-panel) !important;
+  border-color: var(--footer-panel-border) !important;
+}
+
+.theme-footer-button {
+  background: var(--footer-button) !important;
+  border-color: var(--footer-panel-border) !important;
+}
+
+.theme-footer-accent-text {
+  color: var(--footer-accent-text) !important;
+}
+
+.theme-footer-divider {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--footer-divider),
+    transparent
+  ) !important;
+}
+
+.theme-footer-atmosphere {
+  background: var(--footer-atmosphere) !important;
 }
 
 .theme-grid-overlay {
